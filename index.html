@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Betting Analysis</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      color: white;
+      padding: 30px 15px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      opacity: 0.95;
+    }
+    .content {
+      padding: 15px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin: 20px 0 10px;
+      color: #1d2671;
+      font-size: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-size: 14px;
+    }
+    th, td {
+      padding: 12px 10px;
+      text-align: center;
+    }
+    th {
+      background: #1d2671;
+      color: white;
+      font-size: 15px;
+    }
+    tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+    tr:hover {
+      background: #eceff1;
+    }
+    .links {
+      margin-top: 25px;
+      text-align: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 20px;
+      margin: 8px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+      transition: 0.3s;
+      width: 80%;
+      max-width: 300px;
+    }
+    .btn.whatsapp {
+      background: #25d366;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .btn.whatsapp:hover {
+      background: #1ebd5a;
+    }
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      background: #1d2671;
+      color: white;
+      text-align: center;
+      font-size: 14px;
+    }
+    footer strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 15px;
+    }
+    .brand {
+      margin-top: 20px;
+      padding: 15px;
+      background: #c33764;
+      color: white;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    .brand h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .brand p {
+      margin: 8px 0 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚽ Daily Betting Analysis</h1>
+    <p>Free Tips & VIP Predictions Updated Daily</p>
+  </header>
+
+  <div class="content">
+    <h2>Today's Free Tips</h2>
+    <div id="data">Loading tips...</div>
+
+    <div class="links">
+      <h2>🔥 Join VIP for Premium Games</h2>
+      <a class="btn whatsapp" href="https://chat.whatsapp.com/CSUXIS2qfHH2G7XkCuN3B2" target="_blank">Join WhatsApp Group</a>
+      <a class="btn whatsapp" href="https://whatsapp.com/channel/0029VbBKMfK77qVVGGR4ed2c" target="_blank">Join WhatsApp Channel</a>
+    </div>
+
+    <div class="brand">
+      <h3>🚀 KOECHII'S TECH ARENA</h3>
+      <p>We build what evolves to solve future needs.<br>
+      For software & web development, DM: <br>
+      <strong>+254114706710</strong></p>
+    </div>
+  </div>
+
+  <footer>
+    For betting help contact:<br>
+    📞 +254114706710 / +254117702463
+  </footer>
+
+  <script>
+    const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTTjPIR9aD75XF2DEMbU5TZv82Swim7DnOXWmlS570-l8qbFGomlZ5RYxA23EBNOVZZPjlaw9ZzcP/pub?output=csv";
+
+    fetch(sheetURL)
+      .then(res => res.text())
+      .then(csv => {
+        const rows = csv.split("\n").map(r => r.split(","));
+        let table = "<table>";
+        rows.forEach((r, i) => {
+          table += "<tr>";
+          r.forEach(c => {
+            if (i === 0) {
+              table += <th>${c}</th>;
+            } else {
+              table += <td>${c}</td>;
+            }
+          });
+          table += "</tr>";
+        });
+        table += "</table>";
+        document.getElementById("data").innerHTML = table;
+      })
+      .catch(err => {
+        document.getElementById("data").innerHTML = "⚠ Failed to load data.";
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
